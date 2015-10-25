@@ -1,4 +1,4 @@
-* **Class:** `WPOD\Components\Screen`
+* **Class:** [`WPOD\Components\Screen`](https://github.com/felixarntz/options-definitely/blob/master/inc/WPOD/Components/Screen.php)
 * **Slug must be:** unique among all screen instances
 * **Possible parents:** `WPDLib\Components\Menu`
 * **Possible children:** `WPOD\Components\Tab`
