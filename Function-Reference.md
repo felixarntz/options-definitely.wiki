@@ -1,4 +1,4 @@
-The following functions provide the recommended way to access data which is managed by _Options Definitely_.
+The following functions provide the recommended way to access data which is managed by _Options Definitely_. If you don't like to use them, you can of course still continue using the respective WordPress Core methods.
 
 ## `wpod_get_options( $tab_slug, $formatted = false )`
 
