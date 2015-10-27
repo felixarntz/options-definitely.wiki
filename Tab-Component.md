@@ -45,7 +45,7 @@ A tab in an _Options Definitely_ screen can have different appearance modes. If 
 * **Default:** _false_
 * _(optional)_
 
-This can be a function which is called if the tab does not contain any sections. It might be useful if you need to have a tab with special content on your settings screen. Note that this callback is not executed if there are sections in the tab.
+This can be a function which is called if the tab does not contain any sections. It might be useful if you need to have a tab with special content on your settings screen. Note that this callback is not executed if there are sections in the tab. However, if you don't include any sections, this parameter is required.
 
 ### `position`
 
