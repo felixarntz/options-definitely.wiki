@@ -10,14 +10,6 @@ This component represents a settings field in the WordPress backend. It takes ca
 **Note:** Be aware that, because of the centralized field management, the actual process of rendering, parsing and validating the field happens in a specific field class in _WPDLib_. This field component here instantiates a corresponding field object and calls its methods in the correct places.
 For you as a developer, this means that some properties which you can specify here, are dependent on the field type (the `type` property) and not documented here. You find a detailed overview of the different field properties in the [Field Types reference of _WPDLib_](https://github.com/felixarntz/wpdlib/wiki/Field-Types).
 
-### `title`
-
-* **Type:** _string_
-* **Default:** 'Field title'
-* _(required)_
-
-This defines the name of the field which will be displayed as the field label.
-
 ### `type`
 
 * **Type:** _string_
@@ -25,6 +17,14 @@ This defines the name of the field which will be displayed as the field label.
 * _(required)_
 
 This specifies the type of the field. As described above, depending on that type there are different properties available. The property value must refer to a specific field type. For a list of the available field types and their properties available, please read the [Field Types reference of _WPDLib_](https://github.com/felixarntz/wpdlib/wiki/Field-Types).
+
+### `title`
+
+* **Type:** _string_
+* **Default:** 'Field title'
+* _(required)_
+
+This defines the name of the field which will be displayed as the field label.
 
 ### `description`
 
