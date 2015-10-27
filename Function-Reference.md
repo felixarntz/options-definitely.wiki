@@ -11,13 +11,13 @@ This method allows you to retrieve a group of settings, to be precise, all the s
 
 ### Example:
 
-Let's say, you registered a tab with the slug 'my-theme-options' and some sections and fields inside it. Then you could retrieve all those options like so:
+Let's say, you registered a tab with the slug 'my_theme_options' and some sections and fields inside it. Then you could retrieve all those options like so:
 ```php
-$options = wpod_get_options( 'my-theme-options' );
+$options = wpod_get_options( 'my_theme_options' );
 ```
 If you use this code in a theme or some other plugin where you are not sure that the _Options Definitely_ plugin will be installed and active forever, you should secure the function call to prevent fatal errors like so:
 ```php
-$options = function_exists( 'wpod_get_options' ) ? wpod_get_options( 'my-theme-options' ) : get_option( 'my-theme-options', array() );
+$options = function_exists( 'wpod_get_options' ) ? wpod_get_options( 'my_theme_options' ) : get_option( 'my_theme_options', array() );
 ```
 
 ## `wpod_get_option( $tab_slug, $field_slug, $formatted = false )`
@@ -32,20 +32,20 @@ This method allows you to retrieve a single setting for a field. Since all field
 
 ### Example:
 
-Let's say, you registered a tab with the slug 'my-theme-options' and it contains a field with the slug 'page-background-color'. Then you could retrieve the option value like so:
+Let's say, you registered a tab with the slug 'my_theme_options' and it contains a field with the slug 'page_background_color'. Then you could retrieve the option value like so:
 ```php
-$background_color = wpod_get_option( 'my-theme-options', 'page-background-color' );
+$background_color = wpod_get_option( 'my_theme_options', 'page_background_color' );
 ```
 If you use this code in a theme or some other plugin where you are not sure that the _Options Definitely_ plugin will be installed and active forever, you should secure the function call to prevent fatal errors like so:
 ```php
 if ( function_exists( 'wpod_get_option' ) ) {
-    $option = wpod_get_option( 'my-theme-options', 'page-background-color' );
+    $option = wpod_get_option( 'my_theme_options', 'page_background_color' );
 } else {
-    $options = get_option( 'my-theme-options', array() );
-    if ( isset( $options['page-background-color'] ) ) {
-        $option = $options['page-background-color'];
+    $options = get_option( 'my_theme_options', array() );
+    if ( isset( $options['page_background_color'] ) ) {
+        $option = $options['page_background_color'];
     } else {
-        $option = false; // some default value
+        $option = '#000000'; // some default value
     }
 }
 ```
