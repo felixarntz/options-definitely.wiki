@@ -33,6 +33,8 @@ function myplugin_register_options( $wpod ) {
 add_action( 'wpod', 'myplugin_register_options' );
 ```
 
+**Important:** Never place the code to register components into a function which is executed on a specific hook. The 'wpod' action is run very early (on the 'after_setup_theme' action with a low priority) to ensure the data is available as soon as possible. By hooking it into 'after_setup_theme', it still allows both plugin and theme developers to use the hook.
+
 ## Components in _Options Definitely_
 
 Each component consists of a slug (array key) and an array of properties (the array value to the slug). Every type of component has a different set of supported properties. You can find a detailed reference of all the components and their properties in the menu of this Wiki.
