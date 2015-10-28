@@ -47,9 +47,7 @@ Components can be nested (i.e. a component can be a child of another component).
 
 This means that, for example, the components you put at the top level of your components array must always be components of type 'Menu'. To nest a component into another one, you have to include an additional array key in the parent's properties array which is a plural string that refers to the type of the component you're adding. For example, if you want to include one or more Section components in a Tab component, you need to add an array with the key 'sections' in the tab's properties and put all the sections inside it. But now, enough for the talking - examples probably show you more than the most eloquently written documentation can.
 
-## Examples
-
-### Basic Example
+## Example
 
 The following code will create a new admin menu which contains one screen. That screen only contains a single tab (since it's just one tab, there won't be a tabbed navigation visible), the tab contains one section and this section contains two fields, a dropdown ('select') field and a colorpicker ('color') field.
 
