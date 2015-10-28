@@ -112,7 +112,7 @@ add_action( 'wpod', 'myplugin_add_design_options' );
 
 This should give you an understanding of how you can use _Options Definitely_ to create UI elements for your options.
 
-Note that you can also add components to already existing components, simply by using the slug of an existing component. If you do so, your new nested components will be added to the original component as well. Moreover, WordPress Core elements are often detected automatically (even though WordPress Core obviously does not use components like _Options Definitely_ does). An example? In the above code, change the slug of the menu to a slug of a WordPress Core menu, for example 'theme'. No longer will your settings screen appear in a custom menu, but as a submenu in the WordPress Core 'Appearance' menu. Note that you may remove the three menu properties 'label', 'icon' and 'position' now (since you only need those when actually setting up a new menu component).
+By the way, you can also add components to already existing components, simply by using the slug of an existing component. If you do so, your new nested components will be added to the original component as well. Moreover, WordPress Core elements are often detected automatically (even though WordPress Core obviously does not use components like _Options Definitely_ does). An example? In the above code, change the slug of the menu to a slug of a WordPress Core menu, for example 'theme'. No longer will your settings screen appear in a custom menu, but as a submenu in the WordPress Core 'Appearance' menu. Note that you may remove the three menu properties 'label', 'icon' and 'position' now (since you only need those when actually setting up a new menu component).
 
 ## Retrieving options
 
