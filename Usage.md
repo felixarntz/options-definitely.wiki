@@ -49,5 +49,71 @@ This means that, for example, the components you put at the top level of your co
 
 ## Examples
 
-# Basic Example
+### Basic Example
 
+The following code will create a new admin menu which contains one screen. That screen only contains a single tab (since it's just one tab, there won't be a tabbed navigation visible), the tab contains one section and this section contains two fields, a dropdown ('select') field and a colorpicker ('color') field.
+
+```php
+function myplugin_add_design_options( $wpod ) {
+    $wpod->add_components( array(
+        // this is your menu
+        'myplugin_menu'           => array(
+            'label'                   => __( 'My Plugin Menu', 'myplugin' ),
+            'icon'                    => plugin_dir_url( __FILE__ ) . '/assets/menu-icon.png',
+            'position'                => 59.555,
+            // all screens that should belong to that menu go into the following array
+            'screens'                 => array(
+                // this is a screen, accessible as a submenu item in the menu
+                'myplugin_design_screen'  => array(
+                    'title'                   => __( 'Design Settings', 'myplugin' ),
+                    'label'                   => __( 'Design Settings', 'myplugin' ),
+                    'description'             => __( 'This screen will allow you to define the plugin design.', 'myplugin' ),
+                    // all tabs that should belong to that screen go into the following array
+                    'tabs'                    => array(
+                        // this is a tab on the screen (the slug of a tab is, at the same time, the name of the option you can retrieve)
+                        'myplugin_design_options' => array(
+                            'title'                   => __( 'General', 'myplugin' ),
+                            'mode'                    => 'draggable',
+                            // all sections that should belong to that tab go into the following array
+                            'sections'                => array(
+                                // this is a section display in the tab
+                                'design_colors'           => array(
+                                    'title'                   => __( 'Colors', 'myplugin' ),
+                                    'description'             => __( 'Choose some colors for the plugin.', 'myplugin' ),
+                                    // all fields that should belong to that section go into the following array
+                                    'fields'                  => array(
+                                        // this is a field in the section
+                                        'color_set'               => array(
+                                            'title'                   => __( 'Color Set', 'myplugin' ),
+                                            'type'                    => 'select',
+                                            'options'                 => array(
+                                                'turquoise'               => __( 'Turquoise', 'myplugin' ),
+                                                'magenta'                 => __( 'Magenta', 'myplugin' ),
+                                                'midnightblue'            => __( 'Midnight Blue', 'myplugin' ),
+                                                'orange'                  => __( 'Orange', 'myplugin' ),
+                                            ),
+                                        ),
+                                        // this is another field in the section
+                                        'background_color'        => array(
+                                            'title'                   => __( 'Background Color', 'myplugin' ),
+                                            'type'                    => 'color',
+                                            'default'                 => '#eeeeee',
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    ), 'myplugin' );
+}
+add_action( 'wpod', 'myplugin_add_design_options' );
+```
+
+This should give you an understanding of how you can use _Options Definitely_ to create UI elements for your options.
+
+## Retrieving options
+
+All settings in _Options Definitely_ are stored in arrays (tab-wide) of multiple settings. Those arrays are then stored as an option in WordPress. You can simply use the WordPress Core function `get_option()` to retrieve those settings or you could use the two utility functions _Options Definitely_ provides. For example, let's say you used the above code in your plugin. Then you could call `wpod_get_options( 'myplugin_design_options' )` to retrieve an array containing the keys 'color_set' and 'background_color', alongside with their current values. You can also access a specific setting directly, for example you could call `wpod_get_option( 'myplugin_design_options', 'background_color' )` to only retrieve the value of the 'background_color' field.
