@@ -60,7 +60,7 @@ function myplugin_add_design_options( $wpod ) {
         'myplugin_menu'           => array(
             'label'                   => __( 'My Plugin Menu', 'myplugin' ),
             'icon'                    => plugin_dir_url( __FILE__ ) . '/assets/menu-icon.png',
-            'position'                => 59.555,
+            'position'                => 26.555,
             // all screens that should belong to that menu go into the following array
             'screens'                 => array(
                 // this is a screen, accessible as a submenu item in the menu
