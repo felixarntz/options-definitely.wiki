@@ -5,4 +5,4 @@ _Options Definitely_ is a WordPress framework plugin which makes adding options 
 
 But now, let's get started with the documentation!
 
-**Note:** This Wiki is still at an early stage. If there's something you would in the plugin, you would like to know more about or you don't understand yet, please post it in the [support forum on wordpress.org](https://wordpress.org/support/plugin/options-definitely) or shoot me an email. I'm planning to address more specific use-cases here in the future.
+**Note:** This Wiki is still at an early stage. If there's something you would like in the plugin, you would like to know more about or you don't understand yet, please post it in the [support forum on wordpress.org](https://wordpress.org/support/plugin/options-definitely) or shoot me an email. I'm planning to address more specific use-cases here in the future.
